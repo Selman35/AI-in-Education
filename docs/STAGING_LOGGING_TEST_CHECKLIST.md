@@ -1,7 +1,7 @@
 # Staging logging test checklist
 
-Use this checklist with one dedicated staging account and a newly provisioned
-pilot notebook before participant sessions. It tests browser and JupyterHub
+Use this checklist with one dedicated staging workspace and a newly provisioned
+study notebook before participant sessions. It tests browser and JupyterHub
 behaviour that cannot be reproduced by the repository's Python regression
 tests.
 
@@ -10,8 +10,8 @@ tests.
 - Confirm the extension is enabled in JupyterLab.
 - Confirm `loggingRoot` is centrally set to
   `/srv/scistor/ai_in_education/logs`.
-- Use a test account with a known VUnetID, for example `aaa100`.
-- Open that user's `pilot_study_1.ipynb` notebook.
+- Use a provisioned test workspace, for example `aaa100`.
+- Open `aaa100_study.ipynb` in that workspace.
 - Record the start time and use a fresh or clearly named test notebook so its
   files can be identified easily.
 
@@ -58,33 +58,16 @@ find /srv/scistor/ai_in_education/logs -type f
 For staging user `aaa100`, the expected files are similar to:
 
 ```text
-logs/changes/aaa100__pilot_study_1.ipynb.log
-logs/versions/aaa100__pilot_study_1.ipynb.log
-logs/cell_versions/aaa100__pilot_study_1.ipynb.jsonl
+logs/changes/aaa100_study.ipynb.log
+logs/versions/aaa100_study.ipynb.log
+logs/cell_versions/aaa100_study.ipynb.jsonl
 ```
 
 Confirm that the staging student cannot browse, edit, or delete the shared
 `logs` directory.
 
-## Analytics checks
-
-Run:
-
-```bash
-python tools/generate_analytics_and_plots.py \
-  --log-root /srv/scistor/ai_in_education/logs \
-  --analytics-dir /srv/scistor/ai_in_education/analytics \
-  --plots-dir /srv/scistor/ai_in_education/plots
-```
-
-Confirm that `student_analytics.csv`, `cell_mapping.csv`,
-`cell_execution_summary.csv`, `idle_events.csv`, `active_sessions.csv`, and
-`clipboard_events.csv` are produced. Verify the staging notebook has one
-overall row, correct copy/cut/paste counts, one successful execution, one
-failed execution, and readable stable cell labels.
-
 ## Pass condition
 
-The staging test passes only when the expected events, source snapshots, and
-analytics outputs agree with the actions above and the student account cannot
-access protected research logs.
+The staging test passes only when the expected events and source snapshots
+agree with the actions above and the student account cannot access protected
+research logs.

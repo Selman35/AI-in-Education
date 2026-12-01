@@ -213,7 +213,11 @@ export class AssignmentTemplateController {
             this._hasTag(cell, 'student-answer') ||
             (this._hasTag(cell, NAME_TAG) &&
               !this._analyticsMetadata(panel).identity_confirmed),
-          allowExecution: this._hasTag(cell, 'provided-data'),
+          // Markdown instructions may be run to render them. This does not
+          // make their source editable.
+          allowExecution:
+            this._hasTag(cell, 'provided-data') ||
+            this._hasTag(cell, 'assignment-instructions'),
           allowDeletion: false,
           allowMove: false
         });
@@ -253,6 +257,9 @@ export class AssignmentTemplateController {
 
   private _installEventGuards(state: ITemplateState): void {
     const node = state.panel.node;
+    const isEditorTarget = (target: EventTarget | null): boolean =>
+      target instanceof Element &&
+      !!target.closest('.cm-editor, .jp-InputArea-editor, textarea, input');
     const isLockedTarget = (target: EventTarget | null): boolean => {
       const protectedCell = this._protectedCellFromTarget(state, target);
       return !!protectedCell && !protectedCell.allowSourceEdit;
@@ -317,7 +324,13 @@ export class AssignmentTemplateController {
           state,
           event.target
         );
-        if (protectedCell && !protectedCell.allowDeletion) {
+        // Answer-cell editors need their normal context menu for copy, cut,
+        // and paste. Cell-level deletion remains blocked outside the editor.
+        if (
+          protectedCell &&
+          !protectedCell.allowDeletion &&
+          !isEditorTarget(event.target)
+        ) {
           event.preventDefault();
         }
       },
@@ -339,14 +352,19 @@ export class AssignmentTemplateController {
         const isDeleteShortcut =
           (event.ctrlKey || event.metaKey) &&
           ['x', 'X', 'Backspace', 'Delete'].includes(event.key);
+        const isCellDeletionShortcut =
+          isDeleteShortcut && !isEditorTarget(event.target);
+        const isCopyShortcut =
+          (event.ctrlKey || event.metaKey) && ['c', 'C'].includes(event.key);
         const isExecutionShortcut =
           event.key === 'Enter' &&
           (event.shiftKey || event.ctrlKey || event.metaKey);
         if (
           (!protectedCell.allowSourceEdit &&
+            !isCopyShortcut &&
             !(protectedCell.allowExecution && isExecutionShortcut)) ||
           (isMoveShortcut && !protectedCell.allowMove) ||
-          (isDeleteShortcut && !protectedCell.allowDeletion)
+          (isCellDeletionShortcut && !protectedCell.allowDeletion)
         ) {
           event.preventDefault();
           event.stopPropagation();

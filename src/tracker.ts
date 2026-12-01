@@ -3,7 +3,6 @@ import { IDocumentManager } from '@jupyterlab/docmanager';
 
 import { INotebookTracker } from '@jupyterlab/notebook';
 import { IEditorTracker } from '@jupyterlab/fileeditor';
-import { PageConfig } from '@jupyterlab/coreutils';
 
 import { Widget } from '@lumino/widgets';
 import { toArray } from '@lumino/algorithm';
@@ -236,20 +235,6 @@ export class FocusChangeAutoSaveTracker {
     } catch (err) {}
   }
 
-  /**
-   * Return the authenticated JupyterHub user when the server exposes it in
-   * JupyterLab page configuration. Invalid values are never used in paths.
-   */
-  private getJupyterHubUser(): string | undefined {
-    const configuredUser = PageConfig.getOption('hubUser');
-    const hubUser =
-      typeof configuredUser === 'string' ? configuredUser.trim() : '';
-    if (!hubUser || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(hubUser)) {
-      return undefined;
-    }
-    return hubUser;
-  }
-
   private getLoggingRoot(): string {
     return this._loggingRoot;
   }
@@ -300,51 +285,15 @@ export class FocusChangeAutoSaveTracker {
   }
 
   /**
-   * Return a stable log key for provisioned assignment notebooks.
-   *
-   * JupyterHub logs are grouped by the authenticated user and assignment ID.
-   * Local logs retain the assignment-instance key so a notebook rename does
-   * not split one participant's local-development data.
+   * Return a log key that matches the provisioned notebook filename. A
+   * pseudonymous notebook such as ``aaa100_study.ipynb`` therefore creates
+   * ``aaa100_study.ipynb.log`` in each log category.
    */
   private getLogKey(
     context: DocumentRegistry.IContext<DocumentRegistry.IModel>
   ): string {
-    const notebookPanel = this._notebookTracker.find(
-      panel => this._docManager.contextForWidget(panel)?.path === context.path
-    );
-    const analyticsMetadata =
-      notebookPanel?.model?.getMetadata('student_analytics');
-    const assignmentInstanceId =
-      analyticsMetadata && typeof analyticsMetadata === 'object'
-        ? (analyticsMetadata as Record<string, unknown>).assignment_instance_id
-        : undefined;
-    const assignmentId =
-      analyticsMetadata && typeof analyticsMetadata === 'object'
-        ? (analyticsMetadata as Record<string, unknown>).assignment_id
-        : undefined;
-    const hubUser = this.getJupyterHubUser();
-
-    if (hubUser && typeof assignmentId === 'string' && assignmentId.trim()) {
-      const safeAssignmentId = assignmentId
-        .trim()
-        .replace(/[^A-Za-z0-9._-]/g, '_');
-      return `${hubUser}__${safeAssignmentId}.ipynb`;
-    }
-
-    if (
-      typeof assignmentInstanceId === 'string' &&
-      assignmentInstanceId.trim()
-    ) {
-      const safeInstanceId = assignmentInstanceId
-        .trim()
-        .replace(/[^A-Za-z0-9._-]/g, '_');
-      return hubUser
-        ? `${hubUser}__${safeInstanceId}.ipynb`
-        : `${safeInstanceId}.ipynb`;
-    }
-
-    const safePath = context.path.replace(/\//g, '__');
-    return hubUser ? `${hubUser}__${safePath}` : safePath;
+    const filename = context.path.split('/').pop();
+    return (filename || context.path).replace(/[^A-Za-z0-9._-]/g, '_');
   }
 
   /**

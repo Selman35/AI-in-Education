@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "teacher_reviewed_not_published",
+  "source_notebook": "pilot_text_analyser_template.ipynb",
+  "source_notebook_sha256": "bee1c8c12da3ed3cecc40f038a26fb81d01683f7982bc79e2eeb0c49d3090959",
+  "course": {
+    "id": "pilot_study",
+    "name": "Pilot Study"
+  },
+  "assignment": {
+    "id": "pilot_study_1",
+    "name": "Pilot Study 1"
+  },
+  "structure": {
+    "allow_extra_cells": false
+  },
+  "cells": [
+    {
+      "source_cell_id": "assignment-overview",
+      "position": 1,
+      "cell_type": "markdown",
+      "analytics_key": "assignment_overview",
+      "role": "locked_text",
+      "section": "overview",
+      "policy": {
+        "source_editable": false,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "text-data",
+      "position": 2,
+      "cell_type": "code",
+      "analytics_key": "text_data",
+      "role": "starter_code",
+      "section": "overview",
+      "policy": {
+        "source_editable": false,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-1-description",
+      "position": 3,
+      "cell_type": "markdown",
+      "analytics_key": "task_1_description",
+      "role": "locked_text",
+      "section": "task_1",
+      "policy": {
+        "source_editable": false,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-1-code",
+      "position": 4,
+      "cell_type": "code",
+      "analytics_key": "task_1_code",
+      "role": "answer_code",
+      "section": "task_1",
+      "policy": {
+        "source_editable": true,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-1-explanation",
+      "position": 5,
+      "cell_type": "markdown",
+      "analytics_key": "task_1_explanation",
+      "role": "answer_markdown",
+      "section": "task_1",
+      "policy": {
+        "source_editable": true,
+        "executable": false,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-2-description",
+      "position": 6,
+      "cell_type": "markdown",
+      "analytics_key": "task_2_description",
+      "role": "locked_text",
+      "section": "task_2",
+      "policy": {
+        "source_editable": false,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-2-code",
+      "position": 7,
+      "cell_type": "code",
+      "analytics_key": "task_2_code",
+      "role": "answer_code",
+      "section": "task_2",
+      "policy": {
+        "source_editable": true,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-2-explanation",
+      "position": 8,
+      "cell_type": "markdown",
+      "analytics_key": "task_2_explanation",
+      "role": "answer_markdown",
+      "section": "task_2",
+      "policy": {
+        "source_editable": true,
+        "executable": false,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-3-description",
+      "position": 9,
+      "cell_type": "markdown",
+      "analytics_key": "task_3_description",
+      "role": "locked_text",
+      "section": "task_3",
+      "policy": {
+        "source_editable": false,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-3-code",
+      "position": 10,
+      "cell_type": "code",
+      "analytics_key": "task_3_code",
+      "role": "answer_code",
+      "section": "task_3",
+      "policy": {
+        "source_editable": true,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-3-explanation",
+      "position": 11,
+      "cell_type": "markdown",
+      "analytics_key": "task_3_explanation",
+      "role": "answer_markdown",
+      "section": "task_3",
+      "policy": {
+        "source_editable": true,
+        "executable": false,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-4-description",
+      "position": 12,
+      "cell_type": "markdown",
+      "analytics_key": "task_4_description",
+      "role": "locked_text",
+      "section": "task_4",
+      "policy": {
+        "source_editable": false,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-4-code",
+      "position": 13,
+      "cell_type": "code",
+      "analytics_key": "task_4_code",
+      "role": "answer_code",
+      "section": "task_4",
+      "policy": {
+        "source_editable": true,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "task-4-explanation",
+      "position": 14,
+      "cell_type": "markdown",
+      "analytics_key": "task_4_explanation",
+      "role": "answer_markdown",
+      "section": "task_4",
+      "policy": {
+        "source_editable": true,
+        "executable": false,
+        "deletable": false,
+        "movable": false
+      }
+    },
+    {
+      "source_cell_id": "final-reflection",
+      "position": 15,
+      "cell_type": "markdown",
+      "analytics_key": "final_reflection",
+      "role": "answer_markdown",
+      "section": "reflection",
+      "policy": {
+        "source_editable": true,
+        "executable": true,
+        "deletable": false,
+        "movable": false
+      }
+    }
+  ]
+}
