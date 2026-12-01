@@ -22,3 +22,15 @@ jupyterlab_autosave_on_focus_change/labextension/
 jupyterlab_autosave_on_focus_change/_version.py
 
 # Local notebooks used for manual extension testing
+notebooks/
+pilot_notebooks/
+test_logs/
+retest_logs/
+feature_test_analytics/
+feature_test_logs/
+feature_test_plots/
+final_logging_test_logs/
+templates/pilot_text_analyser_cheat_sheet.md
+
+# Local downloaded assignment packages and manual JupyterLab test output.
+optimizing*/
